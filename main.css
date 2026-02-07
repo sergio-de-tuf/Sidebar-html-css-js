@@ -1,0 +1,152 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap");
+
+:root {
+  --sb-width: 5rem;
+  --transition-speed: 0.5s;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: auto;
+  overflow: visible;
+}
+
+body {
+  font-family: "Orbitron", monospace;
+  letter-spacing: 1px;
+  font-weight: 400;
+  color: #333;
+  background-color: #fff;
+}
+
+body.sb-expanded {
+  overflow: hidden;
+}
+
+main {
+  padding: 1rem 2rem;
+  background-color: #333;
+  height: 100vh;
+  margin-left: var(--sb-width);
+  transition: margin-left var(--transition-speed) ease-in-out;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+li {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  letter-spacing: 2px;
+  font-size: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+aside {
+  position: fixed;
+  height: 100%;
+  top: 0;
+  left: 0;
+  padding: 1rem;
+  width: var(--sb-width);
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(180deg, #17b93f, #c7c714);
+  transition: all var(--transition-speed) ease-in-out;
+}
+
+nav {
+  height: 100%;
+  display: flex;
+  flex-flow: column;
+  justify-content: space-between;
+}
+
+ul {
+  display: flex;
+  flex-flow: column;
+  gap: 0.25rem;
+}
+
+nav a,
+nav button {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: background var(--transition-speed) ease-in-out,
+    color var(--transition-speed) ease-in-out;
+}
+
+a.active,
+button.active,
+a:hover,
+button:hover,
+a:focus,
+button:focus {
+  outline: none;
+  background: #fff;
+  color: #073950;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+a span,
+button span {
+  font-size: 0.9rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.sb-expanded nav a span,
+.sb-expanded nav button span {
+  opacity: 1;
+  visibility: visible;
+}
+
+body.sb-expanded aside {
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.7);
+}
+
+body.sb-expanded {
+  --sb-width: 12.5rem;
+}
+
+.btn-icon {
+  rotate: -90deg;
+}
+
+.sb-expanded .btn-icon {
+  rotate: 90deg;
+  transition: rotate var(--transition-speed) ease-in-out;
+}
+
+/* Медиа-запрос для планшетов и десктопов */
+@media (min-width: 768px) {
+  main {
+    margin-left: var(--sb-width);
+  }
+}
+
+h1 {
+  color: #17b93f;
+}
+
+.text {
+  margin-top: 2rem;
+  color: #e2e29d;
+}
